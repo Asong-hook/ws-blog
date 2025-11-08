@@ -1,7 +1,5 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="aa"><el-button>Default</el-button></div>
+  <router-view />
 </template>
-
-<style scoped></style>
