@@ -20,6 +20,7 @@ import { routes } from "@/router";
 import MenuItem from "./MenuItem.vue";
 
 const route = useRoute();
+
 const activeMenu = computed(() => route.path);
 
 // 过滤掉没有 meta.title 的路由

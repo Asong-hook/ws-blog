@@ -5,6 +5,7 @@
       <div class="left">
         <MenuBar />
       </div>
+      <router-view />
     </div>
   </div>
 </template>

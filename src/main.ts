@@ -4,6 +4,8 @@ import App from "./App.vue";
 import router from "./router";
 import ElementPlus from "element-plus";
 import * as ElementPlusIconsVue from "@element-plus/icons-vue";
+import "element-plus/theme-chalk/el-message.css"; // 必须引入样式
+import "./permission";
 
 const app = createApp(App);
 app.use(ElementPlus);

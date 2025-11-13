@@ -1,6 +1,6 @@
 <template>
   <!-- 有子菜单的情况 -->
-  <el-sub-menu v-if="hasChildren" :index="item.path">
+  <el-sub-menu v-if="hasChildren" :index="fullPath">
     <template #title>
       <el-icon v-if="item.meta?.icon">
         <component :is="item.meta.icon" />
@@ -8,11 +8,16 @@
       <span>{{ item.meta?.title }}</span>
     </template>
 
-    <menu-item v-for="child in item.children" :key="child.path" :item="child" />
+    <menu-item
+      v-for="child in item.children"
+      :key="child.path"
+      :item="child"
+      :parent-path="fullPath"
+    />
   </el-sub-menu>
 
   <!-- 没有子菜单的情况 -->
-  <el-menu-item v-else :index="item.path">
+  <el-menu-item v-else :index="fullPath">
     <el-icon v-if="item.meta?.icon">
       <component :is="item.meta.icon" />
     </el-icon>
@@ -24,7 +29,17 @@
 import { computed } from "vue";
 import type { RouteRecordRaw } from "vue-router";
 
-const props = defineProps<{ item: RouteRecordRaw }>();
+const props = defineProps<{
+  item: RouteRecordRaw;
+  parentPath?: string;
+}>();
+
+const fullPath = computed(() => {
+  if (props.parentPath) {
+    return `${props.parentPath}/${props.item.path}`.replace(/\/+/g, "/");
+  }
+  return props.item.path;
+});
 
 const hasChildren = computed(
   () =>
