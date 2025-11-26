@@ -5,7 +5,7 @@
       <div class="left">
         <MenuBar />
       </div>
-      <router-view />
+      <div class="right"><router-view /></div>
     </div>
   </div>
 </template>
@@ -25,6 +25,17 @@ import MenuBar from "../MenuBar/MenuBar.vue";
     .left {
       width: 200px;
       background-color: @bg-color-l;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+    }
+    .right {
+      flex: 1;
+      padding: 12px;
+      background-color: @bg-color-m;
+      overflow-y: auto;
+      box-sizing: border-box;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
     }
   }
 }

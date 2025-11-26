@@ -39,6 +39,9 @@ service.interceptors.response.use(
       return Promise.reject(data);
     } else if (data.code === 200) {
       return data;
+    } else {
+      ElMessage.error(data.message || "Error");
+      return Promise.reject(data);
     }
   },
   (error: AxiosError<any>) => {

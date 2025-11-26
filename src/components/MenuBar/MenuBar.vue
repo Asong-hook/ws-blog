@@ -27,6 +27,7 @@ const activeMenu = computed(() => route.path);
 const menuRoutes = computed(() =>
   routes.filter((r) => !r.meta?.hidden && r.meta?.title)
 );
+console.log("菜单路由：", menuRoutes.value);
 </script>
 
 <style scoped lang="less">

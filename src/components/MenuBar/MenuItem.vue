@@ -9,7 +9,7 @@
     </template>
 
     <menu-item
-      v-for="child in item.children"
+      v-for="child in filteredChildren"
       :key="child.path"
       :item="child"
       :parent-path="fullPath"
@@ -41,10 +41,12 @@ const fullPath = computed(() => {
   return props.item.path;
 });
 
+// ✅ 过滤隐藏的子路由
+const filteredChildren = computed(
+  () => props.item.children?.filter((child) => !child.meta?.hidden) || []
+);
+
 const hasChildren = computed(
-  () =>
-    props.item.children &&
-    props.item.children.length > 0 &&
-    !props.item.meta?.noChildren
+  () => filteredChildren.value.length > 0 && !props.item.meta?.noChildren
 );
 </script>

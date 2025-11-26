@@ -1,4 +1,9 @@
+<template>
+  <div><UploadImg /></div>
+</template>
+
 <script setup lang="ts">
+import UploadImg from "@/components/UploadImgs/index.vue";
 import { getUserListApi } from "@/service/users";
 import { onMounted } from "vue";
 
@@ -9,9 +14,5 @@ onMounted(() => {
   });
 });
 </script>
-
-<template>
-  <div>home</div>
-</template>
 
 <style scoped></style>
